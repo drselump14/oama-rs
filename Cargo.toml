@@ -1,0 +1,25 @@
+[package]
+name = "oama"
+version = "0.22.0"
+edition = "2021"
+description = "OAuth credential MAnager with store/lookup, renewal, authorization (Rust port)"
+license = "BSD-3-Clause"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+sha2 = "0.10"
+tiny_http = "0.12"
+url = "2"
+
+[profile.release]
+strip = true
+lto = true
